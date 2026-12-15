@@ -1,0 +1,37 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+
+# Logs y temporales
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.sql.bak
+*.sql.gz
+backups/
+database/data/
+mysql*/
+
+# IDE y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Resultados locales de pruebas
+playwright-report/
+test-results/

@@ -1,0 +1,75 @@
+# Inventario de atomización R5
+
+| Archivo | Líneas | Responsabilidad | Dependencias directas |
+|---|---:|---|---:|
+| `Backend\src\config\database.ts` | 18 | configuración o utilidad | 2 |
+| `Backend\src\config\env.ts` | 72 | configuración o utilidad | 1 |
+| `Backend\src\controllers\controladorOAuth.ts` | 108 | configuración o utilidad | 10 |
+| `Backend\src\errors\erroresOAuth.ts` | 16 | configuración o utilidad | 0 |
+| `Backend\src\integration\api.integration.test.ts` | 101 | configuración o utilidad | 2 |
+| `Backend\src\integration\database.integration.test.ts` | 109 | configuración o utilidad | 5 |
+| `Backend\src\middleware\intermediarioAutenticacion.ts` | 62 | configuración o utilidad | 7 |
+| `Backend\src\middleware\intermediarioRol.test.ts` | 14 | configuración o utilidad | 3 |
+| `Backend\src\middleware\intermediarioRol.ts` | 13 | configuración o utilidad | 2 |
+| `Backend\src\middleware\security.ts` | 88 | configuración o utilidad | 2 |
+| `Backend\src\oauth\providers\discordProvider.ts` | 78 | configuración o utilidad | 4 |
+| `Backend\src\oauth\providers\facebookProvider.ts` | 74 | configuración o utilidad | 4 |
+| `Backend\src\oauth\providers\githubProvider.ts` | 85 | configuración o utilidad | 4 |
+| `Backend\src\oauth\providers\googleProvider.ts` | 92 | configuración o utilidad | 5 |
+| `Backend\src\oauth\providers\index.ts` | 25 | configuración o utilidad | 5 |
+| `Backend\src\oauth\providers\oauthProviders.test.ts` | 191 | configuración o utilidad | 9 |
+| `Backend\src\oauth\state.test.ts` | 38 | configuración o utilidad | 3 |
+| `Backend\src\oauth\state.ts` | 127 | configuración o utilidad | 4 |
+| `Backend\src\oauth\types.ts` | 38 | configuración o utilidad | 1 |
+| `Backend\src\oauth\utilidadesProveedor.ts` | 93 | configuración o utilidad | 3 |
+| `Backend\src\repositorios\repositorioAuditoria.ts` | 12 | configuración o utilidad | 1 |
+| `Backend\src\repositorios\repositorioDesafios.ts` | 24 | configuración o utilidad | 3 |
+| `Backend\src\repositorios\repositorioOAuth.ts` | 70 | configuración o utilidad | 4 |
+| `Backend\src\repositorios\repositorioSesiones.ts` | 9 | configuración o utilidad | 3 |
+| `Backend\src\repositorios\repositorioUsuarios.ts` | 60 | configuración o utilidad | 4 |
+| `Backend\src\rutas\rutasCorreo.ts` | 66 | configuración o utilidad | 10 |
+| `Backend\src\rutas\rutasAdministracion.ts` | 65 | configuración o utilidad | 7 |
+| `Backend\src\rutas\rutasAutenticacion.ts` | 118 | configuración o utilidad | 12 |
+| `Backend\src\rutas\rutasOAuth.ts` | 23 | configuración o utilidad | 3 |
+| `Backend\src\rutas\rutasUsuarios.ts` | 74 | configuración o utilidad | 9 |
+| `Backend\src\server.ts` | 78 | configuración o utilidad | 9 |
+| `Backend\src\services\servicioCorreo.ts` | 24 | configuración o utilidad | 2 |
+| `Backend\src\services\servicioOAuth.ts` | 29 | configuración o utilidad | 3 |
+| `Backend\src\types\usuario.ts` | 59 | configuración o utilidad | 1 |
+| `Backend\src\utilidades\sesiones.ts` | 42 | configuración o utilidad | 2 |
+| `Backend\src\utilidades\sesionesToken.ts` | 77 | configuración o utilidad | 4 |
+| `Backend\src\utilidades\tokenSesion.test.ts` | 59 | configuración o utilidad | 7 |
+| `Backend\src\utilidades\utilidadesUsuario.ts` | 35 | configuración o utilidad | 1 |
+| `Backend\src\validators\validadoresAutenticacion.test.ts` | 30 | configuración o utilidad | 3 |
+| `Backend\src\validators\validadoresAutenticacion.ts` | 52 | configuración o utilidad | 1 |
+| `Frontend\src\api\api.ts` | 83 | configuración o utilidad | 2 |
+| `Frontend\src\App.tsx` | 48 | configuración o utilidad | 13 |
+| `Frontend\src\componentes\AccionesFlotantes.tsx` | 58 | configuración o utilidad | 1 |
+| `Frontend\src\componentes\AvisoOAuth.tsx` | 45 | configuración o utilidad | 2 |
+| `Frontend\src\componentes\AvisoSesion.tsx` | 25 | configuración o utilidad | 1 |
+| `Frontend\src\componentes\BotonesLoginSocial.tsx` | 47 | configuración o utilidad | 2 |
+| `Frontend\src\componentes\CuentaForms.tsx` | 20 | configuración o utilidad | 3 |
+| `Frontend\src\componentes\FormulariosAutenticacion.tsx` | 164 | configuración o utilidad | 3 |
+| `Frontend\src\componentes\PanelAdministracionUsuarios.tsx` | 41 | configuración o utilidad | 2 |
+| `Frontend\src\componentes\PanelUsuario.tsx` | 81 | configuración o utilidad | 3 |
+| `Frontend\src\componentes\RutaProtegida.tsx` | 18 | configuración o utilidad | 3 |
+| `Frontend\src\context\auth-context.ts` | 24 | configuración o utilidad | 2 |
+| `Frontend\src\context\AuthContext.tsx` | 78 | configuración o utilidad | 5 |
+| `Frontend\src\hooks\useAutenticacion.ts` | 17 | configuración o utilidad | 2 |
+| `Frontend\src\hooks\useFormulario.ts` | 24 | configuración o utilidad | 2 |
+| `Frontend\src\index.css` | 135 | configuración o utilidad | 0 |
+| `Frontend\src\main.tsx` | 19 | configuración o utilidad | 4 |
+| `Frontend\src\pages\PaginaInicio.tsx` | 34 | configuración o utilidad | 2 |
+| `Frontend\src\pages\PaginaLoginRouter.tsx` | 22 | configuración o utilidad | 6 |
+| `Frontend\src\pages\PaginaPanelRouter.tsx` | 20 | configuración o utilidad | 4 |
+| `Frontend\src\pages\PaginaRegistroRouter.tsx` | 18 | configuración o utilidad | 3 |
+| `Frontend\src\pages\PaginaSistemaEstado.tsx` | 55 | configuración o utilidad | 7 |
+| `Frontend\src\pages\RestablecerContrasenaPage.tsx` | 12 | configuración o utilidad | 2 |
+| `Frontend\src\pages\VerificacionCuentaPage.tsx` | 12 | configuración o utilidad | 2 |
+| `Frontend\src\types\usuario.ts` | 26 | configuración o utilidad | 0 |
+| `Backend\scripts\auditarDocumentacionR5.mjs` | 6 | configuración o utilidad | 4 |
+| `database\migrations\001_r5_oauth.sql` | 27 | configuración o utilidad | 0 |
+| `database\migrations\002_seguridad_y_administracion.sql` | 62 | configuración o utilidad | 0 |
+| `database\schema.sql` | 36 | configuración o utilidad | 0 |
+
+Criterio: los módulos se mantuvieron separados cuando representan una responsabilidad funcional; no se fragmentaron archivos menores ni se detectaron archivos de código superiores a 200 líneas.

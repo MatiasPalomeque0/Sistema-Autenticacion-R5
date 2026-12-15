@@ -1,0 +1,284 @@
+{
+  "generado": "2026-12-15T06:20:23.439Z",
+  "total": 69,
+  "documentados": 69,
+  "sinDocumentacion": [],
+  "archivos": [
+    {
+      "archivo": "Backend\\src\\config\\database.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\config\\env.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\controllers\\controladorOAuth.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\errors\\erroresOAuth.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\integration\\api.integration.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\integration\\database.integration.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\middleware\\intermediarioAutenticacion.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\middleware\\intermediarioRol.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\middleware\\intermediarioRol.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\middleware\\security.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\providers\\discordProvider.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\providers\\facebookProvider.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\providers\\githubProvider.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\providers\\googleProvider.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\providers\\index.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\providers\\oauthProviders.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\state.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\state.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\types.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\oauth\\utilidadesProveedor.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\repositorios\\repositorioAuditoria.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\repositorios\\repositorioDesafios.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\repositorios\\repositorioOAuth.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\repositorios\\repositorioSesiones.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\repositorios\\repositorioUsuarios.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\rutas\\rutasAdministracion.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\rutas\\rutasAutenticacion.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\rutas\\rutasCorreo.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\rutas\\rutasOAuth.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\rutas\\rutasUsuarios.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\server.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\services\\servicioCorreo.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\services\\servicioOAuth.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\types\\usuario.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\utilidades\\sesiones.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\utilidades\\sesionesToken.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\utilidades\\tokenSesion.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\utilidades\\utilidadesUsuario.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\validators\\validadoresAutenticacion.test.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\src\\validators\\validadoresAutenticacion.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\api\\api.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\App.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\AccionesFlotantes.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\AvisoOAuth.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\AvisoSesion.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\BotonesLoginSocial.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\CuentaForms.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\FormulariosAutenticacion.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\PanelAdministracionUsuarios.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\PanelUsuario.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\RutaProtegida.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\context\\auth-context.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\context\\AuthContext.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\hooks\\useAutenticacion.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\hooks\\useFormulario.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\index.css",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\main.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\PaginaInicio.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\PaginaLoginRouter.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\PaginaPanelRouter.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\PaginaRegistroRouter.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\PaginaSistemaEstado.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\RestablecerContrasenaPage.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\pages\\VerificacionCuentaPage.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\types\\usuario.ts",
+      "documentado": true
+    },
+    {
+      "archivo": "Backend\\scripts\\auditarDocumentacionR5.mjs",
+      "documentado": true
+    },
+    {
+      "archivo": "database\\migrations\\001_r5_oauth.sql",
+      "documentado": true
+    },
+    {
+      "archivo": "database\\migrations\\002_seguridad_y_administracion.sql",
+      "documentado": true
+    },
+    {
+      "archivo": "database\\schema.sql",
+      "documentado": true
+    }
+  ]
+}
