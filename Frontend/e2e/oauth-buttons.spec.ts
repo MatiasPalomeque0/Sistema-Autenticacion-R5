@@ -17,3 +17,9 @@ for (const path of ['/router/login', '/state']) {
     await expect(page.getByRole('alert')).toContainText('todavía no está configurado');
   });
 }
+
+test('muestra el bloqueo OAuth de forma visual con el tiempo restante', async ({ page }) => {
+  await page.goto('/router/login?oauth=error&reason=rate_limited&retryAfter=42');
+  await expect(page.getByRole('alert')).toContainText('límite temporal de intentos');
+  await expect(page.getByRole('alert')).toContainText('42 segundos');
+});

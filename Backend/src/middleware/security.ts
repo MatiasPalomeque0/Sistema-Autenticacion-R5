@@ -13,6 +13,7 @@ interface RateLimitOptions {
   windowMs: number;
   max: number;
   message: string;
+  onLimit?: (req: Request, res: Response, retryAfterSeconds: number) => void;
 }
 
 interface RateLimitEntry {
@@ -40,7 +41,13 @@ export function createRateLimiter(options: RateLimitOptions) {
 
     current.count += 1;
     if (current.count > options.max) {
-      res.status(429).json({ message: options.message });
+      const retryAfterSeconds = Math.max(1, Math.ceil((current.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfterSeconds));
+      if (options.onLimit) {
+        options.onLimit(req, res, retryAfterSeconds);
+        return;
+      }
+      res.status(429).json({ message: options.message, retryAfterSeconds });
       return;
     }
 
