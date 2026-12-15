@@ -18,6 +18,7 @@
   --muted: #4b5563;
   --border: #d9e2ef;
   --primary: #1d4ed8;
+  --primary-button: #1d4ed8;
   --primary-dark: #1953d1;
   --danger: #b42318;
   --danger-surface: #fff2f0;
@@ -36,8 +37,9 @@
   --text: #edf2f7;
   --muted: #aeb9ca;
   --border: #3b4a60;
-  --primary: #82adff;
-  --primary-dark: #b2ccff;
+  --primary: #9bb8ff;
+  --primary-button: #385ea8;
+  --primary-dark: #c7d7ff;
   --danger: #ffaaa2;
   --danger-surface: #3a2025;
   --danger-border: #74404a;
@@ -84,7 +86,7 @@ h1 { max-width: 800px; margin-bottom: 1rem; font-size: clamp(2.8rem, 7vw, 5.6rem
 .password-toggle { padding: 0.7rem 0.75rem; color: var(--primary); background: transparent; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 700; }
 .password-toggle:hover { border-color: var(--primary); }
 .primary-button, .secondary-button { border-radius: 10px; cursor: pointer; font-weight: 750; }
-.primary-button { margin-top: 0.9rem; padding: 0.85rem 1rem; color: white; background: var(--primary); border: 1px solid var(--primary); }
+.primary-button { margin-top: 0.9rem; padding: 0.85rem 1rem; color: white; background: var(--primary-button); border: 1px solid var(--primary-button); }
 .primary-button:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
 .primary-button:disabled { cursor: wait; opacity: 0.65; }
 .secondary-button { padding: 0.7rem 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); }
