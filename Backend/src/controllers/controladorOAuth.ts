@@ -22,7 +22,8 @@ import {
 } from '../oauth/state.js';
 import type { OAuthProvider, OAuthReturnPath } from '../oauth/types.js';
 import { clearSessionCookie, setSessionCookie } from '../utilidades/sesiones.js';
-import { createSessionToken } from '../utilidades/sesionesToken.js';
+import { createSessionToken, verifySessionToken } from '../utilidades/sesionesToken.js';
+import { registerSession } from '../repositorios/repositorioSesiones.js';
 import { isDatabaseUnavailable } from '../utilidades/utilidadesUsuario.js';
 
 function redirectToFrontend(res: Response, returnPath: OAuthReturnPath, reason?: string): void {
@@ -91,7 +92,12 @@ export async function handleOAuthCallback(req: Request, res: Response): Promise<
     const userId = await authenticateWithOAuthCode(providerValue, code, state);
     clearOAuthStateCookie(res);
     clearSessionCookie(res);
-    setSessionCookie(res, createSessionToken(userId, providerValue));
+    const token = createSessionToken(userId, providerValue);
+    if (env.sessionStore === 'database') {
+      const claims = verifySessionToken(token);
+      await registerSession(userId, claims.jti, providerValue, new Date(claims.exp * 1000));
+    }
+    setSessionCookie(res, token);
     redirectToFrontend(res, returnPath);
   } catch (error: unknown) {
     clearOAuthStateCookie(res);

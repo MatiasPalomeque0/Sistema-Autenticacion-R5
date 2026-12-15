@@ -106,3 +106,27 @@ test('integración MySQL: CRUD aislado conserva integridad referencial', async (
     assert.equal(remaining.length, 0);
   } finally { await connection.end(); }
 });
+
+test('integración MySQL: una sesión OAuth queda activa y puede revocarse', async (t) => {
+  const integrationDb = process.env.R5_INTEGRATION_DB_USER
+    ? { host: process.env.R5_INTEGRATION_DB_HOST ?? '127.0.0.1', port: Number(process.env.R5_INTEGRATION_DB_PORT ?? 3308), user: process.env.R5_INTEGRATION_DB_USER, password: process.env.R5_INTEGRATION_DB_PASSWORD ?? '', database: process.env.R5_INTEGRATION_DB_NAME ?? 'sistema_usuarios_r5_test' }
+    : null;
+  if (!integrationDb) { t.skip('Definir R5_INTEGRATION_DB_* para verificar sesiones aisladas.'); return; }
+  const connection = await mysql.createConnection(integrationDb);
+  const correo = `oauth-session-${Date.now()}@example.invalid`;
+  let userId = 0;
+  try {
+    const [user] = await connection.execute<import('mysql2').ResultSetHeader>('INSERT INTO users (name, email, password_hash, role, is_active) VALUES (?, ?, ?, ?, ?)', ['Fixture OAuth', correo, null, 'usuario', 1]);
+    userId = user.insertId;
+    const tokenId = `fixture-${Date.now()}-oauth`;
+    await connection.execute('INSERT INTO user_sessions (user_id, token_id, auth_method, expires_at) VALUES (?, ?, ?, DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 1 HOUR))', [userId, tokenId, 'google']);
+    const [active] = await connection.query<RowDataPacket[]>('SELECT id FROM user_sessions WHERE user_id = ? AND token_id = ? AND revoked_at IS NULL AND expires_at > CURRENT_TIMESTAMP', [userId, tokenId]);
+    assert.equal(active.length, 1);
+    await connection.execute('UPDATE user_sessions SET revoked_at = CURRENT_TIMESTAMP WHERE token_id = ?', [tokenId]);
+    const [revoked] = await connection.query<RowDataPacket[]>('SELECT id FROM user_sessions WHERE token_id = ? AND revoked_at IS NULL', [tokenId]);
+    assert.equal(revoked.length, 0);
+  } finally {
+    if (userId) await connection.execute('DELETE FROM users WHERE id = ?', [userId]);
+    await connection.end();
+  }
+});
