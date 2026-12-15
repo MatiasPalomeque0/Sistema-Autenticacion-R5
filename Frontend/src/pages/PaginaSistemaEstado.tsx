@@ -41,7 +41,7 @@ export function StateSystemPage() {
         ) : (
           <RegisterForm onSubmit={async (name, email, password) => { await register(name, email, password); setView('panel'); }} onSwitchToLogin={() => setView('login')} />
         )}
-        {view === 'login' && <SocialLoginButtons returnTo="/state" />}
+        {(view === 'login' || view === 'register') && <SocialLoginButtons returnTo="/state" />}
         <div className="auth-navigation">
           <button className="text-button" type="button" onClick={() => setView(view === 'login' ? 'register' : 'login')}>
             {view === 'login' ? 'Cambiar a registro' : 'Volver al inicio de sesión'}

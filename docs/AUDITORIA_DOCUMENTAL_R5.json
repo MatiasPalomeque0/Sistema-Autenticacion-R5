@@ -1,7 +1,7 @@
 {
-  "generado": "2026-12-15T19:00:41.086Z",
-  "total": 69,
-  "documentados": 69,
+  "generado": "2026-12-15T19:11:21.671Z",
+  "total": 70,
+  "documentados": 70,
   "sinDocumentacion": [],
   "archivos": [
     {
@@ -194,6 +194,10 @@
     },
     {
       "archivo": "Frontend\\src\\componentes\\FormulariosAutenticacion.tsx",
+      "documentado": true
+    },
+    {
+      "archivo": "Frontend\\src\\componentes\\IconoProveedor.tsx",
       "documentado": true
     },
     {

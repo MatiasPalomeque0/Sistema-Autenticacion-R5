@@ -7,14 +7,15 @@
  */
 
 import type { AuthMethod } from '../types/usuario';
+import { IconoProveedor } from './IconoProveedor';
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4102/api';
 
-const providers: Array<{ id: Exclude<AuthMethod, 'password'>; label: string; mark: string }> = [
-  { id: 'google', label: 'Continuar con Google', mark: 'G' },
-  { id: 'facebook', label: 'Continuar con Facebook', mark: 'f' },
-  { id: 'github', label: 'Continuar con GitHub', mark: 'GH' },
-  { id: 'discord', label: 'Continuar con Discord', mark: 'D' },
+const providers: Array<{ id: Exclude<AuthMethod, 'password'>; label: string }> = [
+  { id: 'google', label: 'Continuar con Google' },
+  { id: 'facebook', label: 'Continuar con Facebook' },
+  { id: 'github', label: 'Continuar con GitHub' },
+  { id: 'discord', label: 'Continuar con Discord' },
 ];
 
 export function SocialLoginButtons({ returnTo }: { returnTo: '/router/dashboard' | '/state' }) {
@@ -34,7 +35,7 @@ export function SocialLoginButtons({ returnTo }: { returnTo: '/router/dashboard'
             key={provider.id}
             href={getOAuthUrl(provider.id)}
           >
-            <span className="social-mark" aria-hidden="true">{provider.mark}</span>
+            <IconoProveedor proveedor={provider.id} />
             {provider.label}
           </a>
         ))}

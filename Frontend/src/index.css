@@ -94,11 +94,11 @@ h1 { max-width: 800px; margin-bottom: 1rem; font-size: clamp(2.8rem, 7vw, 5.6rem
 .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 .social-button { display: flex; min-height: 2.8rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 0.55rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 700; text-decoration: none; }
 .social-button:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
-.social-mark { display: inline-grid; width: 1.35rem; height: 1.35rem; place-items: center; color: white; border-radius: 4px; font-size: 0.75rem; font-weight: 800; }
-.social-google .social-mark { background: #4285f4; }
-.social-facebook .social-mark { background: #1877f2; }
-.social-github .social-mark { background: #24292f; }
-.social-discord .social-mark { background: #5865f2; }
+.icono-proveedor { display: inline-grid; width: 1.4rem; height: 1.4rem; place-items: center; font-size: 1.35rem; line-height: 1; }
+.social-google .icono-proveedor { color: #4285f4; background: conic-gradient(from -45deg, #4285f4 0deg 92deg, #34a853 92deg 180deg, #fbbc05 180deg 260deg, #ea4335 260deg 360deg); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.social-facebook .icono-proveedor { color: #1877f2; }
+.social-github .icono-proveedor { color: #24292f; }
+.social-discord .icono-proveedor { color: #5865f2; }
 .social-help { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.45; text-align: center; }
 .oauth-notice { position: fixed; top: 1rem; left: 50%; z-index: 1100; display: flex; width: min(calc(100% - 2rem), 720px); align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; color: var(--danger); background: var(--danger-surface); border: 1px solid var(--danger-border); border-radius: 12px; box-shadow: var(--shadow); transform: translateX(-50%); }
 .notice-close { flex: 0 0 auto; padding: 0 0.25rem; color: var(--danger); background: transparent; border: 0; cursor: pointer; font-size: 1.35rem; line-height: 1; }
