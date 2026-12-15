@@ -7,7 +7,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:5175',
+    baseURL: 'http://localhost:5212',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -17,16 +17,16 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npm run dev -- --host localhost --port 5175',
+      command: 'npm run dev -- --host localhost --port 5212',
       cwd: '.',
-      url: 'http://localhost:5175',
+      url: 'http://localhost:5212',
       reuseExistingServer: true,
       timeout: 120_000,
     },
     {
-      command: 'npm run dev',
+      command: 'npm run dev -- --port 4102',
       cwd: '../Backend',
-      url: 'http://localhost:4001/api/health',
+      url: 'http://localhost:4102/api/health',
       reuseExistingServer: true,
       timeout: 120_000,
     },

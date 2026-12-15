@@ -92,7 +92,7 @@ h1 { max-width: 800px; margin-bottom: 1rem; font-size: clamp(2.8rem, 7vw, 5.6rem
 .auth-divider::before, .auth-divider::after { content: ''; height: 1px; flex: 1; background: var(--border); }
 .social-login { margin-bottom: 1.25rem; }
 .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-.social-button { display: flex; min-height: 2.8rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 0.55rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 700; }
+.social-button { display: flex; min-height: 2.8rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 0.55rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 700; text-decoration: none; }
 .social-button:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
 .social-mark { display: inline-grid; width: 1.35rem; height: 1.35rem; place-items: center; color: white; border-radius: 4px; font-size: 0.75rem; font-weight: 800; }
 .social-google .social-mark { background: #4285f4; }

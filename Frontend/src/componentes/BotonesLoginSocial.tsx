@@ -8,7 +8,7 @@
 
 import type { AuthMethod } from '../types/usuario';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4001/api';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4102/api';
 
 const providers: Array<{ id: Exclude<AuthMethod, 'password'>; label: string; mark: string }> = [
   { id: 'google', label: 'Continuar con Google', mark: 'G' },
@@ -18,10 +18,10 @@ const providers: Array<{ id: Exclude<AuthMethod, 'password'>; label: string; mar
 ];
 
 export function SocialLoginButtons({ returnTo }: { returnTo: '/router/dashboard' | '/state' }) {
-  const startOAuth = (provider: Exclude<AuthMethod, 'password'>) => {
+  const getOAuthUrl = (provider: Exclude<AuthMethod, 'password'>) => {
     const url = new URL(`${API_URL}/auth/oauth/${provider}`);
     url.searchParams.set('returnTo', returnTo);
-    window.location.assign(url.toString());
+    return url.toString();
   };
 
   return (
@@ -29,15 +29,15 @@ export function SocialLoginButtons({ returnTo }: { returnTo: '/router/dashboard'
       <div className="auth-divider"><span>o continuar con</span></div>
       <div className="social-grid">
         {providers.map((provider) => (
-          <button
+          <a
             className={`social-button social-${provider.id}`}
-            type="button"
             key={provider.id}
-            onClick={() => startOAuth(provider.id)}
+            href={getOAuthUrl(provider.id)}
+            aria-label={provider.label}
           >
             <span className="social-mark" aria-hidden="true">{provider.mark}</span>
             {provider.label}
-          </button>
+          </a>
         ))}
       </div>
       <p className="social-help">La primera vez se crea tu usuario interno y queda vinculada la cuenta externa.</p>

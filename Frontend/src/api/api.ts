@@ -8,7 +8,7 @@
 
 import type { AuthResponse, User } from '../types/usuario';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4001/api';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4102/api';
 
 interface ApiErrorResponse {
   message?: string;
