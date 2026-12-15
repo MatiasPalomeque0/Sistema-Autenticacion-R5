@@ -12,9 +12,13 @@ for (const path of ['/router/login', '/state']) {
     const github = page.getByRole('link', { name: 'Continuar con GitHub' });
     await expect(github).toHaveAttribute('href', /localhost:4102\/api\/auth\/oauth\/github/);
     const discord = page.getByRole('link', { name: 'Continuar con Discord' });
-    await discord.click();
-    await expect(page).toHaveURL(new RegExp(`${path.replace('/', '\\/')}\\?oauth=error&reason=not_configured`));
-    await expect(page.getByRole('alert')).toContainText('todavía no está configurado');
+    const discordHref = await discord.getAttribute('href');
+    expect(discordHref).toMatch(/localhost:4102\/api\/auth\/oauth\/discord/);
+    const response = await page.request.get(discordHref!, { maxRedirects: 0 });
+    expect(response.status()).toBe(302);
+    const location = response.headers()['location'] ?? '';
+    expect(location).toMatch(/^https:\/\/discord\.com\/oauth2\/authorize/);
+    expect(new URL(location).searchParams.get('scope')).toBe('identify email');
   });
 }
 
