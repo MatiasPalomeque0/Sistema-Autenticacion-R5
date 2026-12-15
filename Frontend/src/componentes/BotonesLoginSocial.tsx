@@ -33,7 +33,6 @@ export function SocialLoginButtons({ returnTo }: { returnTo: '/router/dashboard'
             className={`social-button social-${provider.id}`}
             key={provider.id}
             href={getOAuthUrl(provider.id)}
-            aria-label={provider.label}
           >
             <span className="social-mark" aria-hidden="true">{provider.mark}</span>
             {provider.label}
