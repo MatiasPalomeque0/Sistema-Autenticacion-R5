@@ -12,7 +12,7 @@ const port = Number(process.env.PORT ?? 4001);
 const jwtSecret = process.env.JWT_SECRET;
 const jwtIssuer = process.env.JWT_ISSUER ?? 'sistema-usuarios-r5';
 const jwtAudience = process.env.JWT_AUDIENCE ?? 'sistema-usuarios-r5-web';
-const clientOrigins = (process.env.CLIENT_ORIGIN ?? 'http://localhost:5175')
+const clientOrigins = (process.env.CLIENT_ORIGIN ?? 'http://localhost:5212')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -31,9 +31,9 @@ if (!jwtIssuer || !jwtAudience) {
 
 export const env = {
   port,
-  clientOrigin: clientOrigins[0] ?? 'http://localhost:5175',
+  clientOrigin: clientOrigins[0] ?? 'http://localhost:5212',
   clientOrigins,
-  frontendUrl: (process.env.FRONTEND_URL ?? clientOrigins[0] ?? 'http://localhost:5175').replace(/\/$/, ''),
+  frontendUrl: (process.env.FRONTEND_URL ?? clientOrigins[0] ?? 'http://localhost:5212').replace(/\/$/, ''),
   backendUrl: (process.env.BACKEND_URL ?? `http://localhost:${port}`).replace(/\/$/, ''),
   db: {
     host: process.env.DB_HOST ?? 'localhost',

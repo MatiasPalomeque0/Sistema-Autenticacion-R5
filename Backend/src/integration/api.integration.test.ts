@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-const baseUrl = process.env.R5_BACKEND_URL ?? 'http://localhost:4001';
+const baseUrl = process.env.R5_BACKEND_URL ?? 'http://localhost:4102';
 const trustedOrigin = process.env.R5_CLIENT_ORIGIN ?? 'http://localhost:5212';
 
 async function request(path: string, init?: RequestInit): Promise<Response> {
